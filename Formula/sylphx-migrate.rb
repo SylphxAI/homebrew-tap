@@ -13,7 +13,11 @@ class SylphxMigrate < Formula
       url "https://github.com/SylphxAI/sylphx-migrate/archive/refs/tags/v0.1.0.tar.gz"
       sha256 "38e28d2266a896f09bc2ae5fce868acdec1a198c24412885c1f3fcb957750fe0"
 
-      depends_on "rust" => :build
+      # Intel Homebrew no longer provides bottles for the Rust build dependencies.
+      resource "rust" do
+        url "https://static.rust-lang.org/dist/2026-11-27/rust-1.100.1-x86_64-apple-darwin.tar.xz"
+        sha256 "fcc73fde72f0b89120cf4a163cd0632da8c1b244a962af74c37ae7c330180de4"
+      end
     end
   end
 
@@ -31,6 +35,12 @@ class SylphxMigrate < Formula
 
   def install
     if OS.mac? && Hardware::CPU.intel?
+      toolchain = buildpath/"toolchain"
+      resource("rust").stage do
+        system "./install.sh", "--prefix=#{toolchain}", "--disable-ldconfig",
+                               "--components=rustc,cargo,rust-std-x86_64-apple-darwin"
+      end
+      ENV.prepend_path "PATH", toolchain/"bin"
       system "cargo", "install", *std_cargo_args(path: "crates/sylphx-migrate")
     else
       bin.install "sylphx-migrate"
