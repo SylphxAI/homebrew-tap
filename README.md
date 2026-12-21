@@ -4,7 +4,7 @@
   <img src="https://mark.sylphx.com/api/v1/mark/hero.svg?type=terminal&text=brew%20install%20sylphxai/tap/sylphx&animation=type" alt="Sylphx Homebrew Tap" width="100%" />
 </p>
 
-The official Homebrew tap for `sylphx`, the [Sylphx](https://sylphx.com) command-line tool, and the AnyAgents, anymd, repomap and lockdocs tools.
+The official Homebrew tap for `sylphx`, the [Sylphx](https://sylphx.com) command-line tool, AnyAgents, anymd, repomap, lockdocs and sylphx-migrate.
 
 The formula packages the `sylphx` binaries published on
 [SylphxAI/sylphx-clients releases](https://github.com/SylphxAI/sylphx-clients/releases).
@@ -17,6 +17,7 @@ brew install sylphxai/tap/anymd
 brew install sylphxai/tap/repomap
 brew install sylphxai/tap/lockdocs
 brew install sylphxai/tap/anyagents
+brew install sylphxai/tap/sylphx-migrate
 ```
 
 If Homebrew reports this tap as untrusted, run `brew trust --tap sylphxai/tap` and repeat the install command.
@@ -50,3 +51,5 @@ auto-merge lands it through the merge queue once `ci-ok` passes (`brew style`,
 Change the formula by changing that script, not by editing this file.
 
 The AnyAgents, anymd, repomap and lockdocs formulas use their existing GitHub release archives and SHA-256 digests, rendered with `SylphxAI/mcp-kit/scripts/package-managers.mjs`. AnyAgents on Linux requires glibc 2.34 or newer and kernel 5.9 or newer.
+
+[sylphx-migrate](https://github.com/SylphxAI/sylphx-migrate) installs release binaries on Apple silicon and Linux (ARM64 and x86_64). On Intel Macs, Homebrew builds it from the tagged source with Rust.

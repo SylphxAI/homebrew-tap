@@ -1,6 +1,5 @@
-# Release formula for SylphxAI/sylphx-migrate v0.1.0.
 class SylphxMigrate < Formula
-  desc "Zero-lock-in PostgreSQL migration engine, AST linter, and MCP server"
+  desc "Plan, lint and apply PostgreSQL schema migrations"
   homepage "https://github.com/SylphxAI/sylphx-migrate"
   license "Apache-2.0"
 
@@ -8,6 +7,13 @@ class SylphxMigrate < Formula
     on_arm do
       url "https://github.com/SylphxAI/sylphx-migrate/releases/download/v0.1.0/sylphx-migrate-darwin-arm64.tar.gz"
       sha256 "b91bbf06852ec15563efcf12e52c76ca5cc99216bdb5441279f419be2bcaf97a"
+    end
+
+    on_intel do
+      url "https://github.com/SylphxAI/sylphx-migrate/archive/refs/tags/v0.1.0.tar.gz"
+      sha256 "38e28d2266a896f09bc2ae5fce868acdec1a198c24412885c1f3fcb957750fe0"
+
+      depends_on "rust" => :build
     end
   end
 
@@ -24,11 +30,15 @@ class SylphxMigrate < Formula
   end
 
   def install
-    bin.install "sylphx-migrate"
-    doc.install "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.txt"
+    if OS.mac? && Hardware::CPU.intel?
+      system "cargo", "install", *std_cargo_args(path: "crates/sylphx-migrate")
+    else
+      bin.install "sylphx-migrate"
+doc.install "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.txt"
+    end
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/sylphx-migrate --version")
+    assert_equal "sylphx-migrate #{version}", shell_output("#{bin}/sylphx-migrate --version").strip
   end
 end
