@@ -5,13 +5,13 @@ class SylphxMigrate < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/SylphxAI/sylphx-migrate/releases/download/v0.1.0/sylphx-migrate-darwin-arm64.tar.gz"
-      sha256 "b91bbf06852ec15563efcf12e52c76ca5cc99216bdb5441279f419be2bcaf97a"
+      url "https://github.com/SylphxAI/sylphx-migrate/releases/download/v0.2.0/sylphx-migrate-darwin-arm64.tar.gz"
+      sha256 "c28d6cec4a3546e267ac16ed9e8c238563388e377fce7a4c8220983a8734c8c3"
     end
 
     on_intel do
-      url "https://github.com/SylphxAI/sylphx-migrate/archive/refs/tags/v0.1.0.tar.gz"
-      sha256 "38e28d2266a896f09bc2ae5fce868acdec1a198c24412885c1f3fcb957750fe0"
+      url "https://github.com/SylphxAI/sylphx-migrate/archive/refs/tags/v0.2.0.tar.gz"
+      sha256 "1e6b42f99f49bd397f4ef767cb779ca2ea82c2ff855724e087f008510fbde4a7"
 
       # Intel Homebrew no longer provides bottles for the Rust build dependencies.
       resource "rust" do
@@ -23,13 +23,13 @@ class SylphxMigrate < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/SylphxAI/sylphx-migrate/releases/download/v0.1.0/sylphx-migrate-linux-arm64.tar.gz"
-      sha256 "3128d1eb9c647188482ac857f9580d18630faad5f214d1e1841ee673936580a0"
+      url "https://github.com/SylphxAI/sylphx-migrate/releases/download/v0.2.0/sylphx-migrate-linux-arm64.tar.gz"
+      sha256 "10d78b71806b469a6565b739797cdf43ed84af2ebe8ce88606b2864d8a89f86f"
     end
 
     on_intel do
-      url "https://github.com/SylphxAI/sylphx-migrate/releases/download/v0.1.0/sylphx-migrate-linux-amd64.tar.gz"
-      sha256 "6c02a8acefbf4912359b4542055b89d9b04226d8c55905ae41c9b1236b17cf09"
+      url "https://github.com/SylphxAI/sylphx-migrate/releases/download/v0.2.0/sylphx-migrate-linux-amd64.tar.gz"
+      sha256 "845571c7e3c65b0e0cf64e6a3c2a5d6aca425312e88075275bddfb75a826355c"
     end
   end
 
