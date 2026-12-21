@@ -34,7 +34,7 @@ class SylphxMigrate < Formula
       system "cargo", "install", *std_cargo_args(path: "crates/sylphx-migrate")
     else
       bin.install "sylphx-migrate"
-doc.install "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.txt"
+      doc.install "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.txt"
     end
   end
 
